@@ -1,0 +1,41 @@
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./styles.css";
+
+function App() {
+  const items = [
+    {name:"Classic Burger",price:"$5.99"},
+    {name:"Crispy Chicken",price:"$6.99"},
+    {name:"Fries",price:"$2.49"},
+    {name:"Soft Drink",price:"$1.99"}
+  ];
+
+  return (
+    <div>
+      <aside className="sidebar">
+        <h2>FastBites</h2>
+        <p>Home</p>
+        <p>Menu</p>
+        <p>Cart</p>
+        <p>Profile</p>
+      </aside>
+      <main className="content">
+        <h1>FastBites Showcase</h1>
+        <p>Modern fast-food UI demo.</p>
+        <div className="grid">
+          {items.map(i => (
+            <div className="card" key={i.name}>
+              <div className="img"></div>
+              <h3>{i.name}</h3>
+              <p>{i.price}</p>
+              <button>Add To Cart</button>
+            </div>
+          ))}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
